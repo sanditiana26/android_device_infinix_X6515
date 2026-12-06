@@ -107,7 +107,7 @@ PLATFORM_VERSION := 16.1.0
 
 # TWRP Configuration
 TW_THEME := portrait_hdpi
-TW_EXTRA_LANGUAGES := true
+TW_EXTRA_LANGUAGES := false
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
@@ -117,4 +117,11 @@ TW_INCLUDE_REPACKTOOLS := true
 TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 TW_INCLUDE_FBE_METADATA_DECRYPT := true
-TW_LOAD_VENDOR_MODULES := "bt_drv_connac1x.ko connfem.ko fmradio_drv_mt6631.ko fpsgo.ko gps_drv.ko met.ko mt6357-accdet.ko trace_mmstat.ko wlan_drv_gen4m.ko wmt_chrdev_wifi.ko wmt_drv.ko"
+#TW_LOAD_VENDOR_MODULES := "bt_drv_connac1x.ko connfem.ko fmradio_drv_mt6631.ko fpsgo.ko gps_drv.ko met.ko mt6357-accdet.ko trace_mmstat.ko wlan_drv_gen4m.ko wmt_chrdev_wifi.ko wmt_drv.ko"
+
+# Kompresi LZMA & penghemat ukuran agar boot.img muat di partisi 32MB
+BOARD_RAMDISK_USE_LZMA :=true
+TW_EXCLUDE_TWRPAPP := true
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+
+
