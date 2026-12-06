@@ -35,4 +35,4 @@ PRODUCT_PACKAGES += \
     update_engine_sideload
 
 # Salin modul dan library dekripsi vendor ke ramdisk recovery
-PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root,$(TARGET_COPY_OUT_RECOVERY)/root)
+# PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root,$(TARGET_COPY_OUT_RECOVERY)/root)
