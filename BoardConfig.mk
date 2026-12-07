@@ -112,16 +112,24 @@ TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_INCLUDE_REPACKTOOLS := true
+TW_EXCLUDE_TWRPAPP := true
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+# Wajib GZIP untuk kernel 4.19 stok & pangkas fitur non-esensial agar ukuran < 32MB
+BOARD_USES_RECOVERY_AS_BOOT := true
+TARGET_NO_RECOVERY := true
+TW_EXCLUDE_TWRPAPP := true
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+TW_EXCLUDE_PYTHON := true
+TW_EXCLUDE_NANO := true
+TW_EXCLUDE_BASH := true
+TW_INCLUDE_NTFS_3G false
+TW_INCLUDE_FUSE_EXFAT := false
+TW_INCLUDE_REPACKTOOLS := false
 
-# Dukungan dekripsi & load modul otomatis
+# Dekripsi penyimpanan internal
 TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 TW_INCLUDE_FBE_METADATA_DECRYPT := true
-#TW_LOAD_VENDOR_MODULES := "bt_drv_connac1x.ko connfem.ko fmradio_drv_mt6631.ko fpsgo.ko gps_drv.ko met.ko mt6357-accdet.ko trace_mmstat.ko wlan_drv_gen4m.ko wmt_chrdev_wifi.ko wmt_drv.ko"
 
-# Kompresi LZMA & penghemat ukuran agar boot.img muat di partisi 32MB
-BOARD_RAMDISK_USE_LZMA :=true
-TW_EXCLUDE_TWRPAPP := true
-TW_EXCLUDE_DEFAULT_USB_INIT := true
 
 
