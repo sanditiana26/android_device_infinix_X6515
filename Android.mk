@@ -7,7 +7,7 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(TARGET_DEVICE),Infinix-X6515)
+ifneq ($(filter X6515 Infinix-X6515,$(TARGET_DEVICE)),)
 include $(call all-subdir-makefiles,$(LOCAL_PATH))
 
 # 1. Salin executable biner di vendor/bin dengan izin eksekusi (EXECUTABLES)
