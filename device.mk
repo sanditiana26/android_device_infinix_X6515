@@ -6,6 +6,7 @@
 #
 
 LOCAL_PATH := device/infinix/X6515
+
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
@@ -16,16 +17,8 @@ AB_OTA_POSTINSTALL_CONFIG += \
 # Boot control HAL
 PRODUCT_PACKAGES += \
     android.hardware.boot@1.0-impl \
-    android.hardware.boot@1.0-service
-
-PRODUCT_PACKAGES += \
+    android.hardware.boot@1.0-service \
     bootctrl.mt6761
-
-# PRODUCT_STATIC_BOOT_CONTROL_HAL := \
-    # bootctrl.mt6761 \
-    # libgptutils \
-    # libz \
-    # libcutils
 
 PRODUCT_PACKAGES += \
     otapreopt_script \
@@ -38,5 +31,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/dtb.img:$(PRODUCT_OUT)/dtb.img
 
-# Salin modul dan library dekripsi vendor ke ramdisk recovery
-# PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root,$(TARGET_COPY_OUT_RECOVERY)/root)
+# Salin file konfigurasi teks (rc, fstab, flags) tanpa memicu error biner
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/recovery/root/init.recovery.mt6761.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6761.rc \
+    $(LOCAL_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/recovery.fstab \
+    $(LOCAL_PATH)/twrp.flags:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/twrp.flags
+
