@@ -64,7 +64,9 @@ TARGET_FORCE_PREBUILT_KERNEL := true
 ifeq ($(TARGET_FORCE_PREBUILT_KERNEL),true)
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
 BOARD_INCLUDE_DTB_IN_BOOTIMG := false
+BOARD_MKBOOTIMG_ARGS += --dtb $(DEVICE_PATH)/prebuilt/dtb.img
 endif
+
 
 # Kompresi Ramdisk GZIP (Wajib untuk Kernel 4.19 MT6761)
 BOARD_RAMDISK_USE_LZMA := false
