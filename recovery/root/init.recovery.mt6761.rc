@@ -21,3 +21,45 @@ on post-fs
     symlink /dev/block/mapper/pl_b /dev/block/by-name/preloader_raw_b
     symlink /dev/block/mapper/pl_a /dev/block/platform/bootdevice/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/platform/bootdevice/by-name/preloader_raw_b
+
+service gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service
+    interface android.hardware.gatekeeper@1.0::IGatekeeper default
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
+
+service keymaster-4-1 /vendor/bin/hw/android.hardware.keymaster@4.1-service.trustonic
+    interface android.hardware.keymaster@4.0::IKeymasterDevice default
+    interface android.hardware.keymaster@4.1::IKeymasterDevice default
+    user root
+    group root drmrpc
+    disabled
+    seclabel u:r:recovery:s0
+
+service keymaster_attestation-1-1 /vendor/bin/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-service
+    interface vendor.mediatek.hardware.keymaster_attestation@1.1::IKeymasterAttestationDevice default
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
+
+on property:hwservicemanager.ready=true
+    start gatekeeper-1-0
+    start keymaster-4-1
+    start keymaster_attestation-1-1
+
+on property:ro.crypto.state=unsupported
+    stop gatekeeper-1-0
+    stop keymaster-4-1
+    stop keymaster_attestation-1-1
+
+on property:ro.crypto.state=unencrypted
+    stop gatekeeper-1-0
+    stop keymaster-4-1
+    stop keymaster_attestation-1-1
+
+on property:twrp.decrypt.done=true
+    stop gatekeeper-1-0
+    stop keymaster-4-1
+    stop keymaster_attestation-1-1
