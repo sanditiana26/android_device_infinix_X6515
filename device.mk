@@ -27,9 +27,14 @@ PRODUCT_PACKAGES += \
     update_verifier \
     update_engine_sideload
 
-# Prebuilt kernel & DTB
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/dtb.img:$(PRODUCT_OUT)/dtb.img
+# Salin biner, init rc, dan library dekripsi ke ramdisk vendor
+VENDOR_DECRYPT_FILES := $(shell find $(LOCAL_PATH)/recovery/root/vendor -type f \
+    \( -name "*gatekeeper*" -o -name "*keymaster*" -o -name "*trustonic*" \
+    -o -name "*kmsetkey*" -o -name "*beanpod*" -o -name "*tee*" -o -name "*mobicore*" \
+    -o -name "*mcDriver*" -o -name "*.rc" \) 2>/dev/null)
+
+PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_DECRYPT_FILES),\
+    $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
 
 # Salin file konfigurasi teks (rc, fstab, flags) tanpa memicu error biner
 PRODUCT_COPY_FILES += \
