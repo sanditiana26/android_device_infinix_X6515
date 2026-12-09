@@ -6,9 +6,7 @@
 /product                  ext4     product                                                      flags=display="Product";logical;slotselect
 
 /metadata                 ext4     /dev/block/by-name/md_udc                                    flags=display="Metadata";backup=1
-/data                     f2fs     /dev/block/by-name/userdata                                  flags=display="Data";fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption
-/data                     ext4     /dev/block/by-name/userdata                                  flags=display="Data"
-
+/data                     auto     /dev/block/by-name/userdata                                  flags=display="Data";fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption
 /tranfs                   ext4     /dev/block/by-name/tranfs                                    flags=display="Tranfs"
 /mnt/vendor/protect_f     ext4     /dev/block/by-name/protect1                                  flags=display="Protect_f";backup=1
 /mnt/vendor/protect_s     ext4     /dev/block/by-name/protect2                                  flags=display="Protect_s";backup=1
