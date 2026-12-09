@@ -22,18 +22,23 @@ on post-fs
     symlink /dev/block/mapper/pl_a /dev/block/platform/bootdevice/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/platform/bootdevice/by-name/preloader_raw_b
 
-on property:hwservicemanager.ready=true
+on property:hwservicemanager.ready=true && property:ro.crypto.state=encrypted
+    start mobicore
     start gatekeeper-1-0
     start keymaster-4-1
 
 on property:ro.crypto.state=unsupported
+    stop mobicore
     stop gatekeeper-1-0
     stop keymaster-4-1
 
 on property:ro.crypto.state=unencrypted
+    stop mobicore
     stop gatekeeper-1-0
     stop keymaster-4-1
 
 on property:twrp.decrypt.done=true
+    stop mobicore
     stop gatekeeper-1-0
     stop keymaster-4-1
+
