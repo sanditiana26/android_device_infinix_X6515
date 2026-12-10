@@ -27,17 +27,19 @@ PRODUCT_PACKAGES += \
     update_verifier \
     update_engine_sideload
 
-# Salin biner, init rc, dan library dekripsi ke ramdisk vendor
-VENDOR_DECRYPT_FILES := $(shell find $(LOCAL_PATH)/recovery/root/vendor -type f \
-    \( -name "*gatekeeper*" -o -name "*keymaster*" -o -name "*trustonic*" \
-    -o -name "*kmsetkey*" -o -name "*beanpod*" -o -name "*tee*" -o -name "*mobicore*" \
-    -o -name "*mcDriver*" -o -name "*.rc" \) 2>/dev/null)
-
-PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_DECRYPT_FILES),\
+# Salin biner, library, dan firmware vendor (kecuali file DRM besar di atas 500KB)
+VENDOR_FILES := $(shell find $(LOCAL_PATH)/recovery/root/vendor -type f -size -500k 2>/dev/null)
+PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_FILES),\
     $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
 
-# Salin file konfigurasi teks (rc, fstab, flags) tanpa memicu error biner
+# Salin firmware layar sentuh ke dua lokasi standar kernel
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/focaltech_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/focaltech_ts_fw.bin \
+    $(LOCAL_PATH)/prebuilt/focaltech_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_ts_fw.bin
+
+# Salin file konfigurasi init dan fstab
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/init.recovery.mt6761.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6761.rc \
     $(LOCAL_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/recovery.fstab \
-
+    $(LOCAL_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/recovery.fstab \
+    
