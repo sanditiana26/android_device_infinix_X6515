@@ -133,4 +133,7 @@ TW_EXCLUDE_MTP := false
 TW_NO_SCREEN_BLANK := true
 TW_NO_BATT_PERCENT := true
 TW_INCLUDE_NTFS_3G := false
+TW_INCLUDE_FB2PNG := false
+TW_NO_HAPTICS := true
+
 
