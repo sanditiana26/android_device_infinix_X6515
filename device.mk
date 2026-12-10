@@ -31,9 +31,8 @@ PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_DRBINS),\
 
 # Salin firmware layar sentuh ke dua lokasi standar kernel
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/focaltech_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/focaltech_ts_fw.bin \
-    $(LOCAL_PATH)/prebuilt/focaltech_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_ts_fw.bin
-
+    $(LOCAL_PATH)/prebuilt/focaltech_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/focaltech_ts_fw.bin
+    
 # Salin file konfigurasi init dan fstab
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/init.recovery.mt6761.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6761.rc \
