@@ -13,13 +13,20 @@ PRODUCT_PACKAGES += \
     android.hardware.boot@1.0-service \
     bootctrl.mt6761
 
-# Salin HANYA biner, library, dan driver TEE/dekripsi (abaikan modules & file besar >500KB)
-VENDOR_FILES := $(shell find $(LOCAL_PATH)/recovery/root/vendor -type f -size -500k \
-    ! -path "*/modules/*" \
-    ! -name "*.gitkeep" \
-    \( -path "*/bin/*" -o -path "*/lib64/*" -o -path "*/app/mcRegistry/*.drbin" -o -path "*/firmware/*" \) 2>/dev/null)
+# Salin biner TEE & Keymaster
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/recovery/root/vendor/bin/mcDriverDaemon:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/bin/mcDriverDaemon \
+    $(LOCAL_PATH)/recovery/root/vendor/bin/hw/android.hardware.gatekeeper@1.0-service:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/bin/hw/android.hardware.gatekeeper@1.0-service \
+    $(LOCAL_PATH)/recovery/root/vendor/bin/hw/android.hardware.keymaster@4.1-service.trustonic:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/bin/hw/android.hardware.keymaster@4.1-service.trustonic
 
-PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_FILES),\
+# Salin library pendukung (.so)
+VENDOR_LIBS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/lib64/*.so) $(wildcard $(LOCAL_PATH)/recovery/root/vendor/lib64/hw/*.so)
+PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_LIBS),\
+    $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
+
+# Salin driver TEE (.drbin saja)
+VENDOR_DRBINS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/app/mcRegistry/*.drbin)
+PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_DRBINS),\
     $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
 
 # Salin firmware layar sentuh ke dua lokasi standar kernel
