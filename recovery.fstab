@@ -1,4 +1,4 @@
-# Android fstab file for Infinix Smart 7 (X6515 - MT6761) - Universal (Stock F2FS & GSI EXT4)
+# Android fstab file for Infinix Smart 7 (X6515 - MT6761)
 # mount point             fstype   device                               device2                 flags
 /system                   ext4     system                                                       flags=display="System";logical;slotselect
 /system_ext               ext4     system_ext                                                   flags=display="System_ext";logical;slotselect
@@ -6,7 +6,9 @@
 /product                  ext4     product                                                      flags=display="Product";logical;slotselect
 
 /metadata                 ext4     /dev/block/by-name/md_udc                                    flags=display="Metadata";backup=1
-/data                     auto     /dev/block/by-name/userdata                                  flags=display="Data";fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption
+/data                     f2fs     /dev/block/by-name/userdata                                  flags=display="Data";fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption;formattable
+/data                     ext4     /dev/block/by-name/userdata                                  flags=display="Data";fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption;formattable
+
 /tranfs                   ext4     /dev/block/by-name/tranfs                                    flags=display="Tranfs"
 /mnt/vendor/protect_f     ext4     /dev/block/by-name/protect1                                  flags=display="Protect_f";backup=1
 /mnt/vendor/protect_s     ext4     /dev/block/by-name/protect2                                  flags=display="Protect_s";backup=1
@@ -25,26 +27,8 @@
 /vbmeta_system            emmc     /dev/block/by-name/vbmeta_system                             flags=display="Vbmeta System";backup=1;flashimg=1;slotselect
 /vbmeta                   emmc     /dev/block/by-name/vbmeta                                    flags=display="Vbmeta";backup=1;flashimg=1
 /logo                     emmc     /dev/block/by-name/logo                                      flags=display="Logo";backup=1;flashimg=1
-/expdb                    emmc     /dev/block/by-name/expdb                                     flags=display="Expdb"
-/seccfg                   emmc     /dev/block/by-name/seccfg                                    flags=display="Seccfg"
-/tee1                     emmc     /dev/block/by-name/tee1                                      flags=display="Tee1"
-/tee2                     emmc     /dev/block/by-name/tee2                                      flags=display="Tee2"
-/scp1                     emmc     /dev/block/by-name/scp1                                      flags=display="Scp1"
-/scp2                     emmc     /dev/block/by-name/scp2                                      flags=display="Scp2"
-/sspm_1                   emmc     /dev/block/by-name/sspm_1                                    flags=display="Sspm_1"
-/sspm_2                   emmc     /dev/block/by-name/sspm_2                                    flags=display="Sspm_2"
+/dtbo                     emmc     /dev/block/by-name/dtbo                                      flags=display="DTBO";backup=1;flashimg=1;slotselect
 /md1img                   emmc     /dev/block/by-name/md1img                                    flags=display="Modem";backup=1;flashimg=1
-/md1dsp                   emmc     /dev/block/by-name/md1dsp                                    flags=display="Md1dsp"
-/md1arm7                  emmc     /dev/block/by-name/md1arm7                                   flags=display="Md1arm7"
-/md3img                   emmc     /dev/block/by-name/md3img                                    flags=display="Md3img"
-/gz1                      emmc     /dev/block/by-name/gz1                                       flags=display="Gz1"
-/gz2                      emmc     /dev/block/by-name/gz2                                       flags=display="Gz2"
-/spmfw                    emmc     /dev/block/by-name/spmfw                                     flags=display="Spmfw"
-/boot_para                emmc     /dev/block/by-name/boot_para                                 flags=display="Boot_para"
-/dtbo1                    emmc     /dev/block/by-name/dtbo1                                     flags=display="Dtbo1"
-/dtbo2                    emmc     /dev/block/by-name/dtbo2                                     flags=display="Dtbo2"
-/dtbo                     emmc     /dev/block/by-name/dtbo                                      flags=display="DTBO";backup=1;flashimg=1
-/tkv                      emmc     /dev/block/by-name/tkv                                       flags=display="Tkv"
 
 # External Storage & USB-OTG
 /external_sd              auto     /dev/block/mmcblk1p1                 /dev/block/mmcblk1      flags=display="MicroSD";storage;wipeingui;removable
