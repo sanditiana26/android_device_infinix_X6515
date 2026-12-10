@@ -27,8 +27,12 @@ PRODUCT_PACKAGES += \
     update_verifier \
     update_engine_sideload
 
-# Salin biner, library, dan firmware vendor (kecuali file DRM besar di atas 500KB)
-VENDOR_FILES := $(shell find $(LOCAL_PATH)/recovery/root/vendor -type f -size -500k 2>/dev/null)
+# Salin HANYA biner, library, dan driver TEE/dekripsi (abaikan modules & file besar >500KB)
+VENDOR_FILES := $(shell find $(LOCAL_PATH)/recovery/root/vendor -type f -size -500k \
+    ! -path "*/modules/*" \
+    ! -name "*.gitkeep" \
+    \( -path "*/bin/*" -o -path "*/lib64/*" -o -path "*/app/mcRegistry/*.drbin" -o -path "*/firmware/*" \) 2>/dev/null)
+
 PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_FILES),\
     $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
 
@@ -41,5 +45,4 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/init.recovery.mt6761.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6761.rc \
     $(LOCAL_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/recovery.fstab \
-    $(LOCAL_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/recovery.fstab \
-    
+    $(LOCAL_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/recovery.fstab
