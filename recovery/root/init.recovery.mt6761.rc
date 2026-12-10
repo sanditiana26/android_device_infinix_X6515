@@ -22,21 +22,36 @@ on post-fs
     symlink /dev/block/mapper/pl_a /dev/block/platform/bootdevice/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/platform/bootdevice/by-name/preloader_raw_b
 
-on property:hwservicemanager.ready=true && property:ro.crypto.state=encrypted
+on boot
+    # Rebind driver sentuh FocalTech agar memuat firmware focaltech_ts_fw.bin
+    write /sys/bus/spi/drivers/fts_ts/unbind spi2.0
+    write /sys/bus/spi/drivers/fts_ts/bind spi2.0
+
+on property:hwservicemanager.ready=true
+    start tee
     start gatekeeper-1-0
     start keymaster-4-1
 
 on property:ro.crypto.state=unsupported
+    stop tee
     stop gatekeeper-1-0
     stop keymaster-4-1
 
 on property:ro.crypto.state=unencrypted
+    stop tee
     stop gatekeeper-1-0
     stop keymaster-4-1
 
 on property:twrp.decrypt.done=true
+    stop tee
     stop gatekeeper-1-0
     stop keymaster-4-1
+
+service tee /vendor/bin/mcDriverDaemon
+    user root
+    group root
+    disabled
+    seclabel u:r:recovery:s0
 
 service gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service
     interface android.hardware.gatekeeper@1.0::IGatekeeper default
