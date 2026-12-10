@@ -111,7 +111,7 @@ TW_USE_TOOLBOX := true
 TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
 TW_DEFAULT_BRIGHTNESS := 80
 TW_INCLUDE_RESETPROP := true
-TW_INCLUDE_LIBRESETPROP := true
+TW_INCLUDE_LIBRESETPROP := false
 
 # Dekripsi & Dukungan OTG
 TW_INCLUDE_CRYPTO := true
