@@ -48,6 +48,8 @@ TARGET_NO_BOOTLOADER := true
 
 # Display
 TARGET_SCREEN_DENSITY := 320
+TARGET_SCREEN_WIDTH := 720
+TARGET_SCREEN_HEIGHT := 1612
 
 # Kernel
 BOARD_BOOTIMG_HEADER_VERSION := 2
@@ -105,13 +107,21 @@ PLATFORM_VERSION := 16.1.0
 
 # TWRP Configuration
 TW_THEME := portrait_hdpi
+TW_DEFAULT_LANGUAGE := en
 TW_EXTRA_LANGUAGES := false
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
 TW_DEFAULT_BRIGHTNESS := 80
-TW_INCLUDE_RESETPROP := false
-TW_INCLUDE_LIBRESETPROP := false
+
+# Wajib True untuk A/B agar tidak bootloop
+TW_INCLUDE_RESETPROP := true
+TW_INCLUDE_LIBRESETPROP := true
+
+# Perbaikan orientasi & driver sentuh Focaltech
+RECOVERY_TOUCHSCREEN_SWAP_XY := false
+RECOVERY_TOUCHSCREEN_FLIP_X := false
+RECOVERY_TOUCHSCREEN_FLIP_Y := false
 
 # Dekripsi & Dukungan OTG
 TW_INCLUDE_CRYPTO := true
@@ -135,5 +145,3 @@ TW_NO_BATT_PERCENT := true
 TW_INCLUDE_NTFS_3G := false
 TW_INCLUDE_FB2PNG := false
 TW_NO_HAPTICS := true
-
-
