@@ -1,13 +1,12 @@
 # Android fstab file for Infinix Smart 7 (X6515 - MT6761)
 # mount point             fstype   device                               device2                 flags
-/system                   ext4     system                                                       flags=display="System";logical;slotselect
-/system_ext               ext4     system_ext                                                   flags=display="System_ext";logical;slotselect
-/vendor                   ext4     vendor                                                       flags=display="Vendor";logical;slotselect
-/product                  ext4     product                                                      flags=display="Product";logical;slotselect
+/system                   ext4     system                                                       flags=display="System";logical;slotselect;backup=0
+/system_ext               ext4     system_ext                                                   flags=display="System_ext";logical;slotselect;backup=0
+/vendor                   ext4     vendor                                                       flags=display="Vendor";logical;slotselect;backup=0
+/product                  ext4     product                                                      flags=display="Product";logical;slotselect;backup=0
 
 /metadata                 ext4     /dev/block/by-name/md_udc                                    flags=display="Metadata";backup=1
-/data                     f2fs     /dev/block/by-name/userdata                                  flags=display="Data";fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption;formattable
-/data                     ext4     /dev/block/by-name/userdata                                  flags=display="Data";fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption;formattable
+/data                     auto     /dev/block/by-name/userdata                                  flags=display="Data";fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized;keydirectory=/metadata/vold/metadata_encryption;formattable
 
 /tranfs                   ext4     /dev/block/by-name/tranfs                                    flags=display="Tranfs"
 /mnt/vendor/protect_f     ext4     /dev/block/by-name/protect1                                  flags=display="Protect_f";backup=1
