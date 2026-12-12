@@ -73,7 +73,8 @@ on property:twrp.decrypt.done=true
     stop gatekeeper-1-0
     stop keymaster-4-1
 
-service tee /vendor/bin/mcDriverDaemon
+
+service tee /vendor/bin/mcDriverDaemon --P1 /mnt/vendor/persist/mcRegistry -r /vendor/app/mcRegistry/020f0000000000000000000000000000.drbin -r /vendor/app/mcRegistry/030b0000000000000000000000000000.drbin
     user root
     group root
     disabled
