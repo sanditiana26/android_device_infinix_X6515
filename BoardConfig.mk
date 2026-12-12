@@ -19,7 +19,6 @@ AB_OTA_PARTITIONS += \
     boot \
     vendor \
     system_ext \
-    product \
     vbmeta_system
 BOARD_USES_RECOVERY_AS_BOOT := true
 TARGET_NO_RECOVERY := true
@@ -82,7 +81,7 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_COPY_OUT_VENDOR := vendor
 BOARD_SUPER_PARTITION_SIZE := 9126805504
 BOARD_SUPER_PARTITION_GROUPS := infinix_dynamic_partitions
-BOARD_INFINIX_DYNAMIC_PARTITIONS_PARTITION_LIST := system system_ext vendor product
+BOARD_INFINIX_DYNAMIC_PARTITIONS_PARTITION_LIST := system system_ext vendor
 BOARD_INFINIX_DYNAMIC_PARTITIONS_SIZE := 9122611200
 
 # Platform
