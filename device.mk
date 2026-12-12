@@ -24,11 +24,6 @@ VENDOR_LIBS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/lib64/*.so) $(wildc
 PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_LIBS),\
     $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
 
-# Salin file service init (.rc) vendor
-VENDOR_INITS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/etc/init/*.rc)
-PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_INITS),\
-    $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
-
 # Salin driver & trustlet TEE (.drbin & .tlbin)
 VENDOR_DRBINS := \
     $(wildcard $(LOCAL_PATH)/recovery/root/vendor/app/mcRegistry/*.drbin) \
