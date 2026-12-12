@@ -3,7 +3,6 @@
 system                                    /system       ext4     ro                                                                                  wait,slotselect,logical,first_stage_mount
 system_ext                                /system_ext   ext4     ro                                                                                  wait,slotselect,logical,first_stage_mount
 vendor                                    /vendor       ext4     ro                                                                                  wait,slotselect,logical,first_stage_mount
-product                                   /product      ext4     ro                                                                                  wait,slotselect,logical,first_stage_mount
 
 # Metadata & Data (Decryption)
 /dev/block/by-name/md_udc                 /metadata     ext4     noatime,nosuid,nodev,discard                                                        wait,check,formattable,first_stage_mount
@@ -18,17 +17,17 @@ product                                   /product      ext4     ro             
 /dev/block/by-name/para                   /misc         emmc     defaults                                                                            defaults
 
 # MediaTek Firmware & IMEI/NVRAM Partitions
-/dev/block/by-name/nvram                  /nvram        emmc     defaults                                                           defaults
-/dev/block/by-name/proinfo                /proinfo      emmc     defaults                                                           defaults
-/dev/block/by-name/md1img                 /md1img       emmc     defaults                                                           defaults,slotselect
-/dev/block/by-name/logo                   /logo         emmc     defaults                                                           defaults,slotselect
-/dev/block/by-name/lk                     /bootloader   emmc     defaults                                                           defaults,slotselect
-/dev/block/by-name/protect1               /protect_f    ext4     noatime,nosuid,nodev                                               defaults
-/dev/block/by-name/protect2               /protect_s    ext4     noatime,nosuid,nodev                                               defaults
-/dev/block/by-name/nvdata                 /nvdata       ext4     noatime,nosuid,nodev                                               defaults
-/dev/block/by-name/nvcfg                  /nvcfg        ext4     noatime,nosuid,nodev                                               defaults
-/dev/block/by-name/persist                /persist      ext4     noatime,nosuid,nodev                                               defaults
+/dev/block/by-name/nvram                  /nvram        emmc     defaults                                                                            defaults
+/dev/block/by-name/proinfo                /proinfo      emmc     defaults                                                                            defaults
+/dev/block/by-name/md1img                 /md1img       emmc     defaults                                                                            defaults,slotselect
+/dev/block/by-name/logo                   /logo         emmc     defaults                                                                            defaults,slotselect
+/dev/block/by-name/lk                     /bootloader   emmc     defaults                                                                            defaults,slotselect
+/dev/block/by-name/protect1               /protect_f    ext4     noatime,nosuid,nodev                                                                defaults
+/dev/block/by-name/protect2               /protect_s    ext4     noatime,nosuid,nodev                                                                defaults
+/dev/block/by-name/nvdata                 /nvdata       ext4     noatime,nosuid,nodev                                                                defaults
+/dev/block/by-name/nvcfg                  /nvcfg        ext4     noatime,nosuid,nodev                                                                defaults
+/dev/block/by-name/persist                /persist      ext4     noatime,nosuid,nodev                                                                defaults
 
 # External Storage & USB-OTG
-/devices/platform/externdevice*           /external_sd  auto     defaults                                                           voldmanaged=sdcard1:auto
-/devices/platform/mt_usb*                 /usb-otg      vfat     defaults                                                           voldmanaged=usbotg:auto
+/devices/platform/externdevice*           /external_sd  auto     defaults                                                                            voldmanaged=sdcard1:auto
+/devices/platform/mt_usb*                 /usb-otg      vfat     defaults                                                                            voldmanaged=usbotg:auto
