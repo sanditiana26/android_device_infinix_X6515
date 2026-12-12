@@ -16,6 +16,11 @@ on fs
     mkdir /mnt/vendor/protect_s 0771 system system
     mount ext4 /dev/block/by-name/protect2 /mnt/vendor/protect_s rw
 
+    chmod 0660 /dev/block/mmcblk0rpmb
+    chown system system /dev/block/mmcblk0rpmb
+    mkdir /data/vendor 0771 system system
+    mkdir /data/vendor/mcRegistry 0771 system system
+
 on fs && property:ro.debuggable=0
     # distinguish USB shoulde connect or not, i.e. CDP vs SDP
     write /sys/class/udc/musb-hdrc/device/cmode 2
