@@ -24,18 +24,19 @@ VENDOR_LIBS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/lib64/*.so) $(wildc
 PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_LIBS),\
     $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
 
-# Salin driver TEE (.drbin saja)
-VENDOR_DRBINS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/app/mcRegistry/*.drbin)
+# Salin driver & trustlet TEE (.drbin & .tlbin)
+VENDOR_DRBINS := \
+    $(wildcard $(LOCAL_PATH)/recovery/root/vendor/app/mcRegistry/*.drbin) \
+    $(wildcard $(LOCAL_PATH)/recovery/root/vendor/app/mcRegistry/*.tlbin)
 PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_DRBINS),\
     $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
 
 # Salin firmware layar sentuh ke dua lokasi standar kernel
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/focaltech_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/focaltech_ts_fw.bin
-    
+
 # Salin file konfigurasi init dan fstab
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/init.recovery.mt6761.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6761.rc \
     $(LOCAL_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/recovery.fstab \
-    $(LOCAL_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/recovery.fstab 
-    
+    $(LOCAL_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/recovery.fstab
