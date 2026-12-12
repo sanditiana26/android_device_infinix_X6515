@@ -7,7 +7,7 @@ product                                   /product      ext4     ro             
 
 # Metadata & Data (Decryption)
 /dev/block/by-name/md_udc                 /metadata     ext4     noatime,nosuid,nodev,discard                                                        wait,check,formattable,first_stage_mount
-/dev/block/by-name/userdata               /data         f2fs     noatime,nosuid,nodev,discard,noflush_merge,reserve_root=134217,resgid=1065,inlinecrypt  latemount,wait,check,quota,reservedsize=128M,formattable,fileencryption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadata_encryption
+/dev/block/by-name/userdata               /data         f2fs     noatime,nosuid,nodev,discard,noflush_merge,reserve_root=134217,resgid=1065,inlinecrypt  latemount,wait,check,quota,reservedsize=128M,formattable,fileencryption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadata_encryption,wipeingui
 
 # Boot & Verified Boot
 /dev/block/by-name/boot                   /boot         emmc     defaults                                                                            defaults,slotselect
@@ -18,11 +18,11 @@ product                                   /product      ext4     ro             
 /dev/block/by-name/para                   /misc         emmc     defaults                                                                            defaults
 
 # MediaTek Firmware & IMEI/NVRAM Partitions
-/dev/block/by-name/nvram                  /nvram        emmc     defaults                                                                            defaults
-/dev/block/by-name/proinfo                /proinfo      emmc     defaults                                                                            defaults
-/dev/block/by-name/md1img                 /md1img       emmc     defaults                                                                            defaults,slotselect
-/dev/block/by-name/logo                   /logo         emmc     defaults                                                                            defaults,slotselect
-/dev/block/by-name/lk                     /bootloader   emmc     defaults                                                                            defaults,slotselect
+/dev/block/by-name/nvram                  /nvram        emmc     defaults                                                           defaults
+/dev/block/by-name/proinfo                /proinfo      emmc     defaults                                                           defaults
+/dev/block/by-name/md1img                 /md1img       emmc     defaults                                                           defaults,slotselect
+/dev/block/by-name/logo                   /logo         emmc     defaults                                                           defaults,slotselect
+/dev/block/by-name/lk                     /bootloader   emmc     defaults                                                           defaults,slotselect
 /dev/block/by-name/protect1               /protect_f    ext4     noatime,nosuid,nodev                                               defaults
 /dev/block/by-name/protect2               /protect_s    ext4     noatime,nosuid,nodev                                               defaults
 /dev/block/by-name/nvdata                 /nvdata       ext4     noatime,nosuid,nodev                                               defaults
@@ -30,5 +30,5 @@ product                                   /product      ext4     ro             
 /dev/block/by-name/persist                /persist      ext4     noatime,nosuid,nodev                                               defaults
 
 # External Storage & USB-OTG
-/devices/platform/externdevice*           auto          auto     defaults                                                           voldmanaged=sdcard1:auto
-/devices/platform/mt_usb*                 auto          vfat     defaults                                                           voldmanaged=usbotg:auto
+/devices/platform/externdevice*           /external_sd  auto     defaults                                                           voldmanaged=sdcard1:auto
+/devices/platform/mt_usb*                 /usb-otg      vfat     defaults                                                           voldmanaged=usbotg:auto
