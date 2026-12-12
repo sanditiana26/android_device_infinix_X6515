@@ -2,3 +2,4 @@ service vendor.keymaster-4-1-trustonic /vendor/bin/hw/android.hardware.keymaster
     class early_hal
     user system
     group system drmrpc
+    seclabel u:r:recovery:s0
