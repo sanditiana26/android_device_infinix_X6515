@@ -20,9 +20,6 @@ on fs
     mkdir /mnt/vendor/protect_s 0771 system system
     mount ext4 /dev/block/platform/bootdevice/by-name/protect2 /mnt/vendor/protect_s rw
 
-    mount ext4 /dev/block/mapper/vendor_a /vendor ro
-    mount ext4 /dev/block/mapper/vendor_b /vendor ro
-
     chmod 0660 /dev/block/mmcblk0rpmb
     chown system system /dev/block/mmcblk0rpmb
     chmod 0666 /dev/mobicore
@@ -52,6 +49,9 @@ on post-fs
     symlink /dev/block/mapper/pl_b /dev/block/by-name/preloader_raw_b
     symlink /dev/block/mapper/pl_a /dev/block/platform/bootdevice/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/platform/bootdevice/by-name/preloader_raw_b
+
+    mount ext4 /dev/block/mapper/vendor_a /vendor ro
+    mount ext4 /dev/block/mapper/vendor_b /vendor ro
 
 on boot
     chmod 0666 /dev/input/event0
@@ -128,14 +128,14 @@ service mobicore /vendor/bin/mcDriverDaemon --sfs-reformat --P1 /mnt/vendor/pers
     class core
     priority -20
     disabled
-    seclabel u:r:recovery:s0
+    seclabel u:r:mobicore:s0
 
 service tee-1-1 /vendor/bin/hw/vendor.trustonic.tee@1.1-service
     class hal
     user system
     group system
     disabled
-    seclabel u:r:recovery:s0
+    seclabel u:r:hal_tee_default:s0
 
 service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service
     interface android.hardware.gatekeeper@1.0::IGatekeeper default
@@ -143,7 +143,7 @@ service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-ser
     user system
     group system
     disabled
-    seclabel u:r:recovery:s0
+    seclabel u:r:hal_gatekeeper_default:s0
 
 service vendor.keymaster-4-1-trustonic /vendor/bin/hw/android.hardware.keymaster@4.1-service.trustonic
     interface android.hardware.keymaster@4.0::IKeymasterDevice default
@@ -152,4 +152,4 @@ service vendor.keymaster-4-1-trustonic /vendor/bin/hw/android.hardware.keymaster
     user system
     group system drmrpc
     disabled
-    seclabel u:r:recovery:s0
+    seclabel u:r:hal_keymaster_default:s0
