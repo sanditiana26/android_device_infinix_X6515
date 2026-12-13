@@ -149,3 +149,10 @@ TW_NO_HAPTICS := true
 # TW_EXCLUDE_ENCRYPTED_BACKUPS := true
 TW_NO_FASTBOOT_BOOT := true
 TW_NO_LEGACY_PROPS := true
+# Tambahan fix tampilan fbdev & pangkas >24 KB
+RECOVERY_GRAPHICS_USE_LINELENGTH := true
+TW_EXCLUDE_SUPERSU := true
+TW_NO_EXFAT := true
+BOARD_HAS_NO_REAL_SDCARD := false
+
+
