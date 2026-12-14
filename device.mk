@@ -14,19 +14,13 @@ PRODUCT_PACKAGES += \
     bootctrl.mt6761
 
 # Salin biner TEE & Keymaster
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/recovery/root/vendor/bin/mcDriverDaemon:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/bin/mcDriverDaemon \
-    $(LOCAL_PATH)/recovery/root/vendor/bin/hw/android.hardware.gatekeeper@1.0-service:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/bin/hw/android.hardware.gatekeeper@1.0-service \
-    $(LOCAL_PATH)/recovery/root/vendor/bin/hw/android.hardware.keymaster@4.1-service.trustonic:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/bin/hw/android.hardware.keymaster@4.1-service.trustonic
+VENDOR_BINS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/bin/*) $(wildcard $(LOCAL_PATH)/recovery/root/vendor/bin/hw/*)
+PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_BINS),\
+    $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
 
 # Salin library pendukung (.so)
 VENDOR_LIBS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/lib64/*.so) $(wildcard $(LOCAL_PATH)/recovery/root/vendor/lib64/hw/*.so)
 PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_LIBS),\
-    $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
-
-# Salin file service init (.rc) vendor
-VENDOR_INITS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/etc/init/*.rc)
-PRODUCT_COPY_FILES += $(foreach f,$(VENDOR_INITS),\
     $(f):$(TARGET_COPY_OUT_RECOVERY)/root/$(patsubst $(LOCAL_PATH)/recovery/root/%,%,$(f)))
 
 # Salin driver & trustlet TEE (.drbin & .tlbin)
