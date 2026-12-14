@@ -1,77 +1,21 @@
-#
-# Copyright (C) 2024 The Android Open Source Project
-# Copyright (C) 2024 SebaUbuntu's TWRP device tree generator
-#
-# SPDX-License-Identifier: Apache-2.0
-#
-
 LOCAL_PATH := device/infinix/X6515
 
-# A/B
-AB_OTA_UPDATER := true
-AB_OTA_PARTITIONS += \
-    boot \
-    dtbo \
-    lk \
-    logo \
-    md1img \
-    odmdtbo \
-    product \
-    spmfw \
-    sspm \
-    system \
-    tee \
-    vbmeta \
-    vbmeta_system \
-    vbmeta_vendor \
-    vendor
-
-AB_OTA_POSTINSTALL_CONFIG += \
-    RUN_POSTINSTALL_system=true \
-    POSTINSTALL_PATH_system=system/bin/otapreopt_script \
-    FILESYSTEM_TYPE_system=ext4 \
-    POSTINSTALL_OPTIONAL_system=true
-
-# Boot control HAL
-PRODUCT_PACKAGES += \
-    android.hardware.boot@1.2-impl \
-    android.hardware.boot@1.2-impl.recovery \
-    android.hardware.boot@1.2-service
-
-PRODUCT_PACKAGES += \
-    bootctrl.mt6761 \
-    bootctrl.mt6761.recovery
-
-# Update engine
-PRODUCT_PACKAGES += \
-    update_engine \
-    update_engine_sideload \
-    update_verifier
-
-PRODUCT_PACKAGES_DEBUG += \
-    update_engine_client
-
-# Fastbootd
-PRODUCT_PACKAGES += \
-    android.hardware.fastboot@1.1-impl-mock \
-    fastbootd
-
-# Health HAL
-PRODUCT_PACKAGES += \
-    android.hardware.health@2.1-impl \
-    android.hardware.health@2.1-service
-
-# API level
+# API Level (wajib untuk kecocokan FBE v2 / Keymaster Android 12)
 PRODUCT_SHIPPING_API_LEVEL := 31
-BOARD_SHIPPING_API_LEVEL := 31
 
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# Fstab & TWRP flags
+# Boot control HAL (hanya versi minimal recovery untuk ganti slot A/B)
+PRODUCT_PACKAGES += \
+    android.hardware.boot@1.2-impl.recovery \
+    android.hardware.boot@1.2-service \
+    bootctrl.mt6761.recovery
+
+# Fstab
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery.fstab:recovery/root/system/etc/recovery.fstab \
-    $(LOCAL_PATH)/recovery.fstab:recovery/root/vendor/etc/recovery.fstab 
+    $(LOCAL_PATH)/recovery.fstab:recovery/root/vendor/etc/recovery.fstab
 
 # Init RC recovery
 PRODUCT_COPY_FILES += \
