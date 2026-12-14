@@ -50,9 +50,6 @@ on post-fs
     symlink /dev/block/mapper/pl_a /dev/block/platform/bootdevice/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/platform/bootdevice/by-name/preloader_raw_b
 
-    mount ext4 /dev/block/mapper/vendor_a /vendor ro
-    mount ext4 /dev/block/mapper/vendor_b /vendor ro
-
 on boot
     chmod 0666 /dev/input/event0
     chmod 0666 /dev/input/event1
