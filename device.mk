@@ -71,9 +71,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Fstab & TWRP flags
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery.fstab:recovery/root/system/etc/recovery.fstab \
-    $(LOCAL_PATH)/recovery.fstab:recovery/root/vendor/etc/recovery.fstab \
-    $(LOCAL_PATH)/twrp.flags:recovery/root/system/etc/twrp.flags \
-    $(LOCAL_PATH)/twrp.flags:recovery/root/vendor/etc/twrp.flags
+    $(LOCAL_PATH)/recovery.fstab:recovery/root/vendor/etc/recovery.fstab 
 
 # Init RC recovery
 PRODUCT_COPY_FILES += \
