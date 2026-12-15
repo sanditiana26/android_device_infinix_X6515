@@ -132,7 +132,6 @@ TW_NO_EXFAT_FUSE := true
 
 # Pangkas fitur non-esensial agar ukuran boot.img < 32MB
 TW_EXCLUDE_TWRPAPP := true
-TW_EXCLUDE_DEFAULT_USB_INIT := true
 TW_EXCLUDE_PYTHON := true
 TW_EXCLUDE_NANO := true
 TW_EXCLUDE_BASH := true
@@ -155,3 +154,8 @@ RECOVERY_GRAPHICS_USE_LINELENGTH := true
 TW_EXCLUDE_SUPERSU := true
 TW_NO_EXFAT := true
 BOARD_HAS_NO_REAL_SDCARD := false
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+TW_NO_SCREEN_TIMEOUT := true
+TW_USE_NEW_MINADBD := true
+
+
