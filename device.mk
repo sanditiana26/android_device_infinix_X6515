@@ -41,7 +41,7 @@ PRODUCT_COPY_FILES += $(foreach f, $(VENDOR_HW_LIBS), \
 
 #VENDOR_DRM_LIBS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/lib64/drm/*)
 #PRODUCT_COPY_FILES += $(foreach f, $(VENDOR_DRM_LIBS), \
-    $(f):recovery/root/vendor/lib64/drm/$(notdir $(f)))
+#  $(f):recovery/root/vendor/lib64/drm/$(notdir $(f)))
 
 # Salin firmware Trustonic (.drbin) & layar sentuh FocalTech
 VENDOR_DRBINS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/app/mcRegistry/*.drbin)
