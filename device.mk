@@ -43,9 +43,10 @@ PRODUCT_COPY_FILES += $(foreach f, $(VENDOR_HW_LIBS), \
 #PRODUCT_COPY_FILES += $(foreach f, $(VENDOR_DRM_LIBS), \
 #  $(f):recovery/root/vendor/lib64/drm/$(notdir $(f)))
 
-# Salin firmware Trustonic (.drbin) & layar sentuh FocalTech
-VENDOR_DRBINS := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/app/mcRegistry/*.drbin)
-PRODUCT_COPY_FILES += $(foreach f, $(VENDOR_DRBINS), \
+
+# Salin seluruh firmware Trustonic (.drbin, .tlbin, .tabin) & layar sentuh FocalTech
+VENDOR_MCREGISTRY := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/app/mcRegistry/*)
+PRODUCT_COPY_FILES += $(foreach f, $(VENDOR_MCREGISTRY), \
     $(f):recovery/root/vendor/app/mcRegistry/$(notdir $(f)))
 
 VENDOR_FIRMWARES := $(wildcard $(LOCAL_PATH)/recovery/root/vendor/firmware/*)
