@@ -3,24 +3,27 @@ on init
     setprop sys.usb.ffs.aio_compat 0
 
 on fs
-    wait /dev/block/platform/bootdevice
+    wait /dev/block/platform/bootdevice 5
     symlink /dev/block/platform/bootdevice /dev/block/bootdevice
 
-    wait /dev/block/platform/bootdevice/by-name/persist
     mkdir /mnt/vendor/persist 0771 system system
+    mount ext4 /dev/block/by-name/persist /mnt/vendor/persist rw
     mount ext4 /dev/block/platform/bootdevice/by-name/persist /mnt/vendor/persist rw
     symlink /mnt/vendor/persist /persist
 
     mkdir /mnt/vendor/nvdata 0771 system system
+    mount ext4 /dev/block/by-name/nvdata /mnt/vendor/nvdata rw
     mount ext4 /dev/block/platform/bootdevice/by-name/nvdata /mnt/vendor/nvdata rw
 
     mkdir /mnt/vendor/protect_f 0771 system system
+    mount ext4 /dev/block/by-name/protect1 /mnt/vendor/protect_f rw
     mount ext4 /dev/block/platform/bootdevice/by-name/protect1 /mnt/vendor/protect_f rw
 
     mkdir /mnt/vendor/protect_s 0771 system system
+    mount ext4 /dev/block/by-name/protect2 /mnt/vendor/protect_s rw
     mount ext4 /dev/block/platform/bootdevice/by-name/protect2 /mnt/vendor/protect_s rw
 
-    chmod 0660 /dev/block/mmcblk0rpmb
+    chmod 0666 /dev/block/mmcblk0rpmb
     chown system system /dev/block/mmcblk0rpmb
     chmod 0666 /dev/mobicore
     chmod 0666 /dev/mobicore-user
@@ -43,12 +46,18 @@ on post-fs
     symlink /dev/block/mmcblk0boot0 /dev/block/by-name/preloader_a
     symlink /dev/block/mmcblk0boot1 /dev/block/by-name/preloader_b
 
-    exec u:r:update_engine:s0 root root -- /system/bin/mtk_plpath_utils
+    exec u:r:recovery:s0 root root -- /system/bin/mtk_plpath_utils
 
     symlink /dev/block/mapper/pl_a /dev/block/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/by-name/preloader_raw_b
     symlink /dev/block/mapper/pl_a /dev/block/platform/bootdevice/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/platform/bootdevice/by-name/preloader_raw_b
+
+on post-fs-data
+    symlink /vendor/lib64/libMcGatekeeper.so /vendor/lib64/hw/gatekeeper.trustonic.so
+    symlink /vendor/lib64/libSoftGatekeeper.so /vendor/lib64/hw/gatekeeper.default.so
+
+    start mobicore
 
 on boot
     chmod 0666 /dev/input/event0
@@ -63,10 +72,13 @@ on boot
     chown system input /dev/input/event4
 
     start mobicore
+    start vendor.keymaster-4-1-trustonic
+    start vendor.gatekeeper-1-0
 
 on property:hwservicemanager.ready=true
-    start vendor.gatekeeper-1-0
+    start mobicore
     start vendor.keymaster-4-1-trustonic
+    start vendor.gatekeeper-1-0
 
 on property:ro.crypto.state=unsupported
     stop mobicore
@@ -88,26 +100,26 @@ service mobicore /vendor/bin/mcDriverDaemon --P1 /mnt/vendor/persist/mcRegistry 
     -r /vendor/app/mcRegistry/05120000000000000000000000000000.drbin \
     -r /vendor/app/mcRegistry/05120000000000000000000000000001.drbin \
     -r /vendor/app/mcRegistry/030b0000000000000000000000000000.drbin
-    user system
-    group system
+    user root
+    group root system
     class core
     priority -20
     disabled
-    seclabel u:r:mobicore:s0
+    seclabel u:r:recovery:s0
 
 service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service
     interface android.hardware.gatekeeper@1.0::IGatekeeper default
     class hal
-    user system
-    group system
+    user root
+    group root system
     disabled
-    seclabel u:r:hal_gatekeeper_default:s0
+    seclabel u:r:recovery:s0
 
 service vendor.keymaster-4-1-trustonic /vendor/bin/hw/android.hardware.keymaster@4.1-service.trustonic
     interface android.hardware.keymaster@4.0::IKeymasterDevice default
     interface android.hardware.keymaster@4.1::IKeymasterDevice default
     class early_hal
-    user system
-    group system drmrpc
+    user root
+    group root system drmrpc
     disabled
-    seclabel u:r:hal_keymaster_default:s0
+    seclabel u:r:recovery:s0
