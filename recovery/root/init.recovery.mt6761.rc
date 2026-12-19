@@ -5,22 +5,27 @@ on init
 on fs
     wait /dev/block/platform/bootdevice 5
     symlink /dev/block/platform/bootdevice /dev/block/bootdevice
+    symlink /dev/block/platform/bootdevice/by-name /dev/block/by-name
 
     mkdir /mnt/vendor/persist 0771 system system
-    mount ext4 /dev/block/by-name/persist /mnt/vendor/persist rw
+    wait /dev/block/platform/bootdevice/by-name/persist 5
     mount ext4 /dev/block/platform/bootdevice/by-name/persist /mnt/vendor/persist rw
     symlink /mnt/vendor/persist /persist
 
+    mkdir /metadata 0771 system system
+    wait /dev/block/platform/bootdevice/by-name/md_udc 5
+    mount ext4 /dev/block/platform/bootdevice/by-name/md_udc /metadata rw
+    mkdir /metadata/cache 0770 system cache
+    rmdir /cache
+    symlink /metadata/cache /cache
+
     mkdir /mnt/vendor/nvdata 0771 system system
-    mount ext4 /dev/block/by-name/nvdata /mnt/vendor/nvdata rw
     mount ext4 /dev/block/platform/bootdevice/by-name/nvdata /mnt/vendor/nvdata rw
 
     mkdir /mnt/vendor/protect_f 0771 system system
-    mount ext4 /dev/block/by-name/protect1 /mnt/vendor/protect_f rw
     mount ext4 /dev/block/platform/bootdevice/by-name/protect1 /mnt/vendor/protect_f rw
 
     mkdir /mnt/vendor/protect_s 0771 system system
-    mount ext4 /dev/block/by-name/protect2 /mnt/vendor/protect_s rw
     mount ext4 /dev/block/platform/bootdevice/by-name/protect2 /mnt/vendor/protect_s rw
 
     chmod 0666 /dev/block/mmcblk0rpmb
@@ -53,12 +58,6 @@ on post-fs
     symlink /dev/block/mapper/pl_a /dev/block/platform/bootdevice/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/platform/bootdevice/by-name/preloader_raw_b
 
-on post-fs-data
-    symlink /vendor/lib64/libMcGatekeeper.so /vendor/lib64/hw/gatekeeper.trustonic.so
-    symlink /vendor/lib64/libSoftGatekeeper.so /vendor/lib64/hw/gatekeeper.default.so
-
-    start mobicore
-
 on boot
     chmod 0666 /dev/input/event0
     chmod 0666 /dev/input/event1
@@ -71,9 +70,8 @@ on boot
     chown system input /dev/input/event3
     chown system input /dev/input/event4
 
-    start mobicore
-    start vendor.keymaster-4-1-trustonic
-    start vendor.gatekeeper-1-0
+    start servicemanager
+    start hwservicemanager
 
 on property:hwservicemanager.ready=true
     start mobicore
@@ -95,11 +93,7 @@ on property:twrp.decrypt.done=true
     stop vendor.gatekeeper-1-0
     stop vendor.keymaster-4-1-trustonic
 
-service mobicore /vendor/bin/mcDriverDaemon --P1 /mnt/vendor/persist/mcRegistry \
-    -r /vendor/app/mcRegistry/020f0000000000000000000000000000.drbin \
-    -r /vendor/app/mcRegistry/05120000000000000000000000000000.drbin \
-    -r /vendor/app/mcRegistry/05120000000000000000000000000001.drbin \
-    -r /vendor/app/mcRegistry/030b0000000000000000000000000000.drbin
+service mobicore /vendor/bin/mcDriverDaemon --P1 /mnt/vendor/persist/mcRegistry -r /vendor/app/mcRegistry/020f0000000000000000000000000000.drbin -r /vendor/app/mcRegistry/05120000000000000000000000000000.drbin -r /vendor/app/mcRegistry/05120000000000000000000000000001.drbin -r /vendor/app/mcRegistry/030b0000000000000000000000000000.drbin -r /vendor/app/mcRegistry/07170000000000000000000000000000.drbin -r /vendor/app/mcRegistry/04010000000000000000000000003545.tabin -r /vendor/app/mcRegistry/08030000000000000000000000000000.tabin -r /vendor/app/mcRegistry/09190000000000000000000000000000.tabin
     user root
     group root system
     class core
@@ -112,6 +106,7 @@ service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-ser
     class hal
     user root
     group root system
+    oneshot
     disabled
     seclabel u:r:recovery:s0
 
@@ -121,5 +116,6 @@ service vendor.keymaster-4-1-trustonic /vendor/bin/hw/android.hardware.keymaster
     class early_hal
     user root
     group root system drmrpc
+    oneshot
     disabled
     seclabel u:r:recovery:s0
