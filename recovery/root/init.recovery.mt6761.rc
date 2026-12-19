@@ -58,6 +58,9 @@ on post-fs
     symlink /dev/block/mapper/pl_a /dev/block/platform/bootdevice/by-name/preloader_raw_a
     symlink /dev/block/mapper/pl_b /dev/block/platform/bootdevice/by-name/preloader_raw_b
 
+    # Jalankan mobicore lebih awal setelah persist ter-mount
+    start mobicore
+
 on boot
     chmod 0666 /dev/input/event0
     chmod 0666 /dev/input/event1
@@ -73,8 +76,7 @@ on boot
     start servicemanager
     start hwservicemanager
 
-on property:hwservicemanager.ready=true
-    start mobicore
+on property:crypto.ready=1
     start vendor.keymaster-4-1-trustonic
     start vendor.gatekeeper-1-0
 
@@ -106,7 +108,6 @@ service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-ser
     class hal
     user root
     group root system
-    oneshot
     disabled
     seclabel u:r:recovery:s0
 
@@ -116,6 +117,5 @@ service vendor.keymaster-4-1-trustonic /vendor/bin/hw/android.hardware.keymaster
     class early_hal
     user root
     group root system drmrpc
-    oneshot
     disabled
     seclabel u:r:recovery:s0
